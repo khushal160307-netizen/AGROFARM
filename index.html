@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriShield | Smart Crop Residue Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">🌾</div>
+        <div>
+            <h2>AgriShield</h2>
+            <span>Smart Agriculture</span>
+        </div>
+    </div>
+
+    <nav>
+
+        <a href="#" class="nav-link active" onclick="showPage('dashboard', this)">
+            <span>📊</span> Dashboard
+        </a>
+
+        <a href="#" class="nav-link" onclick="showPage('risk', this)">
+            <span>🤖</span> AI Risk Prediction
+        </a>
+
+        <a href="#" class="nav-link" onclick="showPage('pickup', this)">
+            <span>🚜</span> Pickup Management
+        </a>
+
+        <a href="#" class="nav-link" onclick="showPage('collectors', this)">
+            <span>👨‍🌾</span> Collectors
+        </a>
+
+        <a href="#" class="nav-link" onclick="showPage('buyers', this)">
+            <span>🏭</span> Buyers & End Use
+        </a>
+
+        <a href="#" class="nav-link" onclick="showPage('payments', this)">
+            <span>💰</span> Payments
+        </a>
+
+        <a href="#" class="nav-link" onclick="showPage('impact', this)">
+            <span>🌱</span> Environmental Impact
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+            ⚙️ Settings
+        </a>
+
+        <a href="#">
+            ❓ Help Center
+        </a>
+
+        <div class="profile">
+            <div class="avatar">KS</div>
+
+            <div>
+                <strong>Khushal Sharma</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+            <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+            <h1 id="pageTitle">Dashboard</h1>
+
+            <p id="pageSubtitle">
+                Smart crop-residue management overview
+            </p>
+        </div>
+
+        <div class="header-actions">
+
+            <button class="notification">
+                🔔
+                <span></span>
+            </button>
+
+            <button class="farmer-btn" onclick="openPickupModal()">
+                + Request Pickup
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= DASHBOARD PAGE ================= -->
+
+    <section id="dashboard" class="page active-page">
+
+        <!-- STATUS -->
+
+        <div class="status-banner">
+
+            <div class="status-icon">
+                🤖
+            </div>
+
+            <div>
+                <strong>AI Monitoring Active</strong>
+                <p>
+                    Satellite and weather data are being analyzed
+                    for high-risk crop-residue fields.
+                </p>
+            </div>
+
+            <div class="status-live">
+                ● LIVE
+            </div>
+
+        </div>
+
+
+        <!-- STAT CARDS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>High-Risk Fields</span>
+                    <div class="stat-icon red">🔥</div>
+                </div>
+
+                <h2>128</h2>
+
+                <p class="danger">
+                    ↑ 12% this week
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Pending Pickups</span>
+                    <div class="stat-icon orange">🚜</div>
+                </div>
+
+                <h2>46</h2>
+
+                <p class="warning">
+                    18 require urgent action
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Residue Collected</span>
+                    <div class="stat-icon green">🌾</div>
+                </div>
+
+                <h2>2,840 T</h2>
+
+                <p class="success">
+                    ↑ 18.5% this month
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>CO₂ Avoided</span>
+                    <div class="stat-icon blue">🌱</div>
+                </div>
+
+                <h2>6,420 T</h2>
+
+                <p class="success">
+                    Equivalent to 1,420 cars
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHART + MAP -->
+
+        <div class="dashboard-grid">
+
+            <div class="card chart-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>AI Risk Prediction</h3>
+                        <p>High-risk fields detected over time</p>
+                    </div>
+
+                    <select>
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 6 Months</option>
+                    </select>
+
+                </div>
+
+                <canvas id="riskChart"></canvas>
+
+            </div>
+
+
+            <div class="card map-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Field Risk Map</h3>
+                        <p>AI-predicted burning risk</p>
+                    </div>
+
+                    <button class="map-button">
+                        Full Map
+                    </button>
+
+                </div>
+
+                <div class="map">
+
+                    <div class="map-road road1"></div>
+                    <div class="map-road road2"></div>
+
+                    <div class="field field1"></div>
+                    <div class="field field2"></div>
+                    <div class="field field3"></div>
+                    <div class="field field4"></div>
+
+                    <div class="marker marker-red">🔥</div>
+                    <div class="marker marker-orange">⚠️</div>
+                    <div class="marker marker-green">✓</div>
+
+                    <div class="map-label">
+                        Punjab Agricultural Zone
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROCESS -->
+
+        <div class="card process-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h3>AgriShield Workflow</h3>
+                    <p>Real-time residue management process</p>
+                </div>
+
+            </div>
+
+            <div class="workflow">
+
+                <div class="workflow-step completed">
+                    <div class="step-icon">🛰️</div>
+                    <strong>Data Collection</strong>
+                    <small>Satellite + Weather</small>
+                </div>
+
+                <div class="line completed-line"></div>
+
+                <div class="workflow-step completed">
+                    <div class="step-icon">🤖</div>
+                    <strong>AI Prediction</strong>
+                    <small>Risk Detection</small>
+                </div>
+
+                <div class="line completed-line"></div>
+
+                <div class="workflow-step active-step">
+                    <div class="step-icon">📱</div>
+                    <strong>Pickup Request</strong>
+                    <small>Farmer Request</small>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="workflow-step">
+                    <div class="step-icon">🚜</div>
+                    <strong>Collection</strong>
+                    <small>Collector Assigned</small>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="workflow-step">
+                    <div class="step-icon">🏭</div>
+                    <strong>Buyer Match</strong>
+                    <small>Best End Use</small>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="workflow-step">
+                    <div class="step-icon">💰</div>
+                    <strong>Payment</strong>
+                    <small>Farmer Paid</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PICKUPS + BUYERS -->
+
+        <div class="two-column">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Recent Pickup Requests</h3>
+                        <p>Latest farmer requests</p>
+                    </div>
+
+                    <button onclick="showPage('pickup')">
+                        View All
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Farmer</th>
+                            <th>Location</th>
+                            <th>Residue</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td>
+                                <strong>Ramesh Kumar</strong>
+                            </td>
+
+                            <td>Amritsar</td>
+
+                            <td>Wheat</td>
+
+                            <td>
+                                <span class="badge pending">
+                                    Collector Assigned
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Harpreet Singh</strong>
+                            </td>
+
+                            <td>Ludhiana</td>
+
+                            <td>Rice</td>
+
+                            <td>
+                                <span class="badge success-badge">
+                                    Collected
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Manoj Sharma</strong>
+                            </td>
+
+                            <td>Patiala</td>
+
+                            <td>Wheat</td>
+
+                            <td>
+                                <span class="badge urgent">
+                                    Urgent
+                                </span>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Residue → End Use</h3>
+                        <p>AI buyer matching</p>
+                    </div>
+
+                </div>
+
+                <div class="buyer-item">
+
+                    <div class="buyer-icon">🌾</div>
+
+                    <div class="buyer-info">
+                        <strong>Wheat Straw</strong>
+                        <small>Biomass Energy</small>
+                    </div>
+
+                    <span>92%</span>
+
+                </div>
+
+                <div class="progress">
+                    <div style="width:92%"></div>
+                </div>
+
+
+                <div class="buyer-item">
+
+                    <div class="buyer-icon">🌱</div>
+
+                    <div class="buyer-info">
+                        <strong>Rice Residue</strong>
+                        <small>Biofuel Production</small>
+                    </div>
+
+                    <span>87%</span>
+
+                </div>
+
+                <div class="progress">
+                    <div style="width:87%"></div>
+                </div>
+
+
+                <div class="buyer-item">
+
+                    <div class="buyer-icon">📦</div>
+
+                    <div class="buyer-info">
+                        <strong>Crop Waste</strong>
+                        <small>Packaging Material</small>
+                    </div>
+
+                    <span>81%</span>
+
+                </div>
+
+                <div class="progress">
+                    <div style="width:81%"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= AI RISK PAGE ================= -->
+
+    <section id="risk" class="page">
+
+        <div class="page-grid">
+
+            <div class="card ai-card">
+
+                <div class="ai-header">
+                    <div class="big-ai">🤖</div>
+
+                    <div>
+                        <h2>AI Burn-Risk Prediction</h2>
+                        <p>
+                            Machine learning model analyzing
+                            satellite, weather and crop data.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="risk-score">
+
+                    <div class="score-circle">
+                        <span>78%</span>
+                        <small>Risk Level</small>
+                    </div>
+
+                    <div>
+                        <h3>High Risk</h3>
+                        <p>
+                            128 fields may experience
+                            residue-burning pressure.
+                        </p>
+
+                        <button class="primary-btn">
+                            Analyze Fields
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Prediction Inputs</h3>
+
+                <div class="input-list">
+
+                    <div>
+                        <span>🛰️ Satellite Imagery</span>
+                        <strong>Connected</strong>
+                    </div>
+
+                    <div>
+                        <span>🌦️ Weather Data</span>
+                        <strong>Live</strong>
+                    </div>
+
+                    <div>
+                        <span>🌾 Crop Type</span>
+                        <strong>Rice / Wheat</strong>
+                    </div>
+
+                    <div>
+                        <span>🚜 Harvest Data</span>
+                        <strong>Updated</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                <div>
+                    <h3>High-Risk Fields</h3>
+                    <p>Fields requiring immediate intervention</p>
+                </div>
+            </div>
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Field ID</th>
+                    <th>Farmer</th>
+                    <th>Crop</th>
+                    <th>Risk</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr>
+                    <td>#AG-1024</td>
+                    <td>Ramesh Kumar</td>
+                    <td>Rice</td>
+                    <td><span class="risk-high">91%</span></td>
+                    <td><button class="small-btn">Request Pickup</button></td>
+                </tr>
+
+                <tr>
+                    <td>#AG-1031</td>
+                    <td>Harpreet Singh</td>
+                    <td>Wheat</td>
+                    <td><span class="risk-high">86%</span></td>
+                    <td><button class="small-btn">Request Pickup</button></td>
+                </tr>
+
+                <tr>
+                    <td>#AG-1052</td>
+                    <td>Manoj Sharma</td>
+                    <td>Rice</td>
+                    <td><span class="risk-medium">72%</span></td>
+                    <td><button class="small-btn">View Field</button></td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PICKUP PAGE ================= -->
+
+    <section id="pickup" class="page">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Requests</span>
+                <h2>1,248</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2>46</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>In Progress</span>
+                <h2>72</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2>1,130</h2>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h3>Pickup Management</h3>
+                    <p>Track farmer residue collection requests</p>
+                </div>
+
+                <button class="primary-btn" onclick="openPickupModal()">
+                    + New Pickup
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Farmer</th>
+                    <th>Location</th>
+                    <th>Residue</th>
+                    <th>Collector</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr>
+                    <td>#PK-2401</td>
+                    <td>Ramesh Kumar</td>
+                    <td>Amritsar</td>
+                    <td>2.4 T</td>
+                    <td>Truck #07</td>
+                    <td><span class="badge pending">Assigned</span></td>
+                </tr>
+
+                <tr>
+                    <td>#PK-2402</td>
+                    <td>Harpreet Singh</td>
+                    <td>Ludhiana</td>
+                    <td>3.1 T</td>
+                    <td>Truck #03</td>
+                    <td><span class="badge collecting">Collecting</span></td>
+                </tr>
+
+                <tr>
+                    <td>#PK-2403</td>
+                    <td>Manoj Sharma</td>
+                    <td>Patiala</td>
+                    <td>1.8 T</td>
+                    <td>Searching</td>
+                    <td><span class="badge urgent">Urgent</span></td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COLLECTORS ================= -->
+
+    <section id="collectors" class="page">
+
+        <div class="collector-grid">
+
+            <div class="collector-card">
+
+                <div class="collector-avatar">🚜</div>
+
+                <div>
+                    <h3>Truck #07</h3>
+                    <p>Rajesh Kumar</p>
+                </div>
+
+                <span class="online">● Online</span>
+
+                <div class="collector-details">
+                    <span>📍 2.4 km away</span>
+                    <span>🌾 1.2 T Load</span>
+                </div>
+
+                <button class="primary-btn">
+                    Track Collector
+                </button>
+
+            </div>
+
+
+            <div class="collector-card">
+
+                <div class="collector-avatar">🚜</div>
+
+                <div>
+                    <h3>Truck #03</h3>
+                    <p>Amit Singh</p>
+                </div>
+
+                <span class="online">● Online</span>
+
+                <div class="collector-details">
+                    <span>📍 4.8 km away</span>
+                    <span>🌾 2.8 T Load</span>
+                </div>
+
+                <button class="primary-btn">
+                    Track Collector
+                </button>
+
+            </div>
+
+
+            <div class="collector-card">
+
+                <div class="collector-avatar">🚜</div>
+
+                <div>
+                    <h3>Truck #11</h3>
+                    <p>Sandeep Singh</p>
+                </div>
+
+                <span class="offline">● Offline</span>
+
+                <div class="collector-details">
+                    <span>📍 8.2 km away</span>
+                    <span>🌾 Empty</span>
+                </div>
+
+                <button class="secondary-btn">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card collector-map">
+
+            <h3>Live Collector Tracking</h3>
+
+            <div class="large-map">
+
+                <div class="truck-marker truck1">🚜</div>
+                <div class="truck-marker truck2">🚜</div>
+                <div class="truck-marker truck3">🚜</div>
+
+                <div class="map-center">
+                    📍 Collection Zone
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= BUYERS ================= -->
+
+    <section id="buyers" class="page">
+
+        <div class="buyer-grid">
+
+            <div class="buyer-large-card">
+
+                <div class="industry-icon">⚡</div>
+
+                <h2>Biomass Energy</h2>
+
+                <p>
+                    Converts crop residue into renewable energy.
+                </p>
+
+                <div class="match">
+                    <strong>92%</strong>
+                    AI Match
+                </div>
+
+                <button class="primary-btn">
+                    View Buyer
+                </button>
+
+            </div>
+
+
+            <div class="buyer-large-card">
+
+                <div class="industry-icon">🧪</div>
+
+                <h2>Biofuel</h2>
+
+                <p>
+                    Converts agricultural waste into biofuel.
+                </p>
+
+                <div class="match">
+                    <strong>87%</strong>
+                    AI Match
+                </div>
+
+                <button class="primary-btn">
+                    View Buyer
+                </button>
+
+            </div>
+
+
+            <div class="buyer-large-card">
+
+                <div class="industry-icon">📦</div>
+
+                <h2>Packaging</h2>
+
+                <p>
+                    Uses residue for sustainable packaging.
+                </p>
+
+                <div class="match">
+                    <strong>81%</strong>
+                    AI Match
+                </div>
+
+                <button class="primary-btn">
+                    View Buyer
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PAYMENTS ================= -->
+
+    <section id="payments" class="page">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Farmer Payments</span>
+                <h2>₹8.4L</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending Payments</span>
+                <h2>₹42K</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Average Farmer Earnings</span>
+                <h2>₹4,280</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Transactions</span>
+                <h2>1,842</h2>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h3>Farmer Payments</h3>
+                    <p>Residue collection earnings</p>
+                </div>
+
+            </div>
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Transaction</th>
+                    <th>Farmer</th>
+                    <th>Residue</th>
+                    <th>Weight</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr>
+                    <td>#TX1021</td>
+                    <td>Ramesh Kumar</td>
+                    <td>Wheat Straw</td>
+                    <td>2.4 T</td>
+                    <td>₹5,200</td>
+                    <td><span class="badge success-badge">Paid</span></td>
+                </tr>
+
+                <tr>
+                    <td>#TX1022</td>
+                    <td>Harpreet Singh</td>
+                    <td>Rice Residue</td>
+                    <td>3.1 T</td>
+                    <td>₹6,850</td>
+                    <td><span class="badge success-badge">Paid</span></td>
+                </tr>
+
+                <tr>
+                    <td>#TX1023</td>
+                    <td>Manoj Sharma</td>
+                    <td>Rice Residue</td>
+                    <td>1.8 T</td>
+                    <td>₹3,900</td>
+                    <td><span class="badge pending">Processing</span></td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= IMPACT ================= -->
+
+    <section id="impact" class="page">
+
+        <div class="impact-hero">
+
+            <div>
+                <span class="impact-label">🌱 ENVIRONMENTAL IMPACT</span>
+
+                <h2>
+                    Turning Crop Waste<br>
+                    Into a Cleaner Future.
+                </h2>
+
+                <p>
+                    AgriShield helps prevent crop-residue burning
+                    and creates economic value from agricultural waste.
+                </p>
+            </div>
+
+            <div class="impact-number">
+                <strong>6,420</strong>
+                <span>TONNES CO₂ AVOIDED</span>
+            </div>
+
+        </div>
+
+
+        <div class="impact-grid">
+
+            <div class="impact-card">
+                <span>🌾</span>
+                <strong>2,840 T</strong>
+                <p>Residue Collected</p>
+            </div>
+
+            <div class="impact-card">
+                <span>🔥</span>
+                <strong>1,284</strong>
+                <p>Burning Incidents Prevented</p>
+            </div>
+
+            <div class="impact-card">
+                <span>👨‍🌾</span>
+                <strong>2,450</strong>
+                <p>Farmers Benefited</p>
+            </div>
+
+            <div class="impact-card">
+                <span>🌳</span>
+                <strong>18,420</strong>
+                <p>Trees Equivalent Saved</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ================= PICKUP MODAL ================= -->
+
+<div class="modal" id="pickupModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closePickupModal()">
+            ×
+        </button>
+
+        <h2>Request Residue Pickup</h2>
+
+        <p>
+            Enter farm details to find the nearest verified collector.
+        </p>
+
+        <label>Farmer Name</label>
+        <input type="text" placeholder="Enter farmer name">
+
+        <label>Farm Location</label>
+        <input type="text" placeholder="Enter location">
+
+        <label>Crop Type</label>
+
+        <select>
+            <option>Rice</option>
+            <option>Wheat</option>
+            <option>Cotton</option>
+            <option>Other</option>
+        </select>
+
+        <label>Estimated Residue</label>
+
+        <input type="number" placeholder="Weight in tonnes">
+
+        <button class="primary-btn full-btn" onclick="submitPickup()">
+            Find Nearby Collector 🚜
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
